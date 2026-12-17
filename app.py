@@ -84,7 +84,8 @@ if "resultado" in st.session_state:
     if st.session_state["resultado"]:
 
         st.subheader("Que emoción, quien te habrá tocado 🎄")
-        st.write("Pulsa sobre tu nombre (solo el tuyo, que nos conocemos) para saber quién te ha tocado.")
+        st.write("Pulsa sobre tu nombre para saber quién te ha tocado.")
+        st.write("(Mira solo el tuyo eehh, que nos conocemos 🧐)") 
 
         for persona, amigo in st.session_state["resultado"]:
             with st.expander(f"🎅 {persona}"):
