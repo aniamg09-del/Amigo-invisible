@@ -1,3 +1,4 @@
+
 import streamlit as st
 import random
 
@@ -15,14 +16,33 @@ def comprobar_nombres(nombres):
 
 # Función para realizar el sorteo
 def realizar_sorteo(nombres):
-    random.shuffle(nombres)
-    asign = []
+    amigos = nombres.copy()
 
-    for i in range(len(nombres)):
-        amigo = nombres[(i + 1) % len(nombres)]
-        asign.append([nombres[i], amigo])
+    # Realizar emparejamientos aleatorios
+    while True:
+        random.shuffle(amigos)
 
-    return asign
+        if all(persona != amigo for persona, amigo in zip(nombres, amigos)):
+            break
+
+    asign = dict(zip(nombres, amigos))
+
+    # Mezclar el orden en el que aparecen los participantes
+    orden = nombres.copy()
+
+    while True:
+        random.shuffle(orden)
+
+        if all(asign[orden[i]] != orden[i + 1]
+               for i in range(len(orden) - 1)):
+            break
+
+    resultado = []
+
+    for persona in orden:
+        resultado.append([persona, asign[persona]])
+
+    return resultado
 
 
 st.title("⛄ Amigo invisible 🦌")
